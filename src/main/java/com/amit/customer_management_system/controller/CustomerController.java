@@ -17,6 +17,12 @@ public class CustomerController {
         this.customerService = customerService;
     }
 
+    @GetMapping("/test")
+    String test(){
+        return "this test is working fine from customer controller";
+    }
+
+
     @PostMapping("/")
     ResponseEntity <Customer> addCustomer(@RequestBody Customer customer){
         Customer savedCustomer = customerService.saveCustomer(customer);
