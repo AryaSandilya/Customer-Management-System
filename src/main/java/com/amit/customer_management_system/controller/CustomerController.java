@@ -19,7 +19,7 @@ public class CustomerController {
 
     @GetMapping("/test")
     String test(){
-        return "this test is working fine from customer controller";
+        return "this test is working fine from customer controller nik";
     }
 
 
