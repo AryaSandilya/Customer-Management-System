@@ -20,8 +20,13 @@ public class CustomerServiceImpl implements CustomerService {
 
     }
     @Override
-    public void updateCustomer(String customer_id, String password) {
+    public Customer updateCustomer(Customer customer) {
 
+        Customer existingCustomer =  customerRepository.getById(customer.getId());
+        existingCustomer.setCustomerName(customer.getCustomerName());
+        existingCustomer.setEmail(customer.getEmail());
+        existingCustomer.setPassword(customer.getPassword());
+        return customerRepository.save(existingCustomer);
     }
 
     @Override

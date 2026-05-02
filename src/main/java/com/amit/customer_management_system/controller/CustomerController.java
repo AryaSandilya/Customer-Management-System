@@ -22,7 +22,6 @@ public class CustomerController {
         return "this test is working fine from customer controller nik";
     }
 
-
     @PostMapping("/")
     ResponseEntity <Customer> addCustomer(@RequestBody Customer customer){
         Customer savedCustomer = customerService.saveCustomer(customer);
@@ -37,13 +36,13 @@ public class CustomerController {
 
     @PutMapping("/")
     ResponseEntity <Customer> updateCustomer(@RequestBody Customer customer){
-        return new ResponseEntity<>(null);
+        Customer updatedCustomer = customerService.updateCustomer(customer);
+        return new ResponseEntity<Customer>(updatedCustomer, HttpStatus.OK);
     }
 
-//    @DeleteMapping("/")
-//    ResponseEntity <Customer> deleteCustomer(@RequestBody String customerId){
-//
-//        Customer deletedCustomer = customerService.deleteCustomer(customerId);
-//        return new ResponseEntity<>(null);
-//    }
+    @DeleteMapping("/")
+    ResponseEntity <Customer> deleteCustomer(@RequestBody String customerId){
+        customerService.deleteCustomer(customerId);
+        return ResponseEntity.noContent().build();
+    }
 }
